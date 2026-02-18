@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarjeta de Felicitación Colectiva</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #667eea;
+            --secondary: #764ba2;
+            --accent: #f093fb;
+            --gold: #ffd700;
+            --dark: #1a1a2e;
+            --light: #ffffff;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #4facfe);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: var(--dark);
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Confetti Animation */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            top: -10px;
+            animation: fall linear infinite;
+            z-index: 1000;
+            pointer-events: none;
+        }
+        
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        /* Header Section */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            color: white;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '✨';
+            position: absolute;
+            font-size: 3rem;
+            animation: float 3s ease-in-out infinite;
+            left: 10%;
+            top: 20%;
+        }
+        
+        .hero::after {
+            content: '🎉';
+            position: absolute;
+            font-size: 3rem;
+            animation: float 3s ease-in-out infinite reverse;
+            right: 10%;
+            top: 30%;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            animation: titlePulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes titlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        /* Form Section */
+        .form-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 40px;
+            margin: 40px auto;
+            max-width: 600px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            transform: translateY(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .form-container:hover {
+            transform: translateY(-5px);
+        }
+        
+        .form-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .form-header h2 {
+            color: var(--secondary);
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #fafafa;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .char-count {
+            text-align: right;
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .btn-submit {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-submit::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: 0.5s;
+        }
+        
+        .btn-submit:hover::before {
+            left: 100%;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+        
+        /* Messages Grid */
+        .messages-section {
+            margin-top: 60px;
+        }
+        
+        .section-title {
+            text-align: center;
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .messages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            padding: 20px 0;
+        }
+        
+        .message-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            position: relative;
+            transform: scale(0);
+            animation: popIn 0.5s ease forwards;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            border-left: 5px solid var(--primary);
+        }
+        
+        @keyframes popIn {
+            to {
+                transform: scale(1);
+            }
+        }
+        
+        .message-card:hover {
+            transform: translateY(-10px) rotate(1deg);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        .message-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .author-info h3 {
+            color: var(--dark);
+            font-size: 1.1rem;
+            margin-bottom: 3px;
+        }
+        
+        .timestamp {
+            color: #888;
+            font-size: 0.85rem;
+        }
+        
+        .message-content {
+            color: #555;
+            line-height: 1.7;
+            font-size: 1rem;
+            font-style: italic;
+        }
+        
+        .message-content::before {
+            content: '"';
+            font-size: 3rem;
+            color: var(--accent);
+            opacity: 0.3;
+            position: absolute;
+            top: 60px;
+            right: 20px;
+            font-family: serif;
+            line-height: 1;
+        }
+        
+        .delete-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ff4757;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        
+        .message-card:hover .delete-btn {
+            opacity: 1;
+        }
+        
+        .delete-btn:hover {
+            background: #ff3344;
+            transform: scale(1.1);
+        }
+        
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: white;
+            grid-column: 1 / -1;
+        }
+        
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+        
+        .empty-state h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        /* Stats Bar */
+        .stats-bar {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            color: white;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .form-container {
+                padding: 25px;
+                margin: 20px;
+            }
+            
+            .messages-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        /* Success Animation */
+        .success-animation {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+            z-index: 2000;
+            display: none;
+            animation: successPop 0.5s ease;
+        }
+        
+        @keyframes successPop {
+            0% { transform: translate(-50%, -50%) scale(0); }
+            80% { transform: translate(-50%, -50%) scale(1.1); }
+            100% { transform: translate(-50%, -50%) scale(1); }
+        }
+        
+        .success-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+        
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1999;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Confetti Container -->
+    <div id="confetti-container"></div>
+    
+    <!-- Success Modal -->
+    <div class="overlay" id="overlay"></div>
+    <div class="success-animation" id="successModal">
+        <div class="success-icon">🎉</div>
+        <h2>¡Mensaje Agregado!</h2>
+        <p>Tu mensaje ha sido añadido a la tarjeta.</p>
+    </div>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>¡Felicitaciones!</h1>
+            <p>Deja tu mensaje especial y únete a esta celebración colectiva llena de cariño y buenos deseos.</p>
+        </section>
+
+        <!-- Stats -->
+        <div class="stats-bar">
+            <div class="stat-item">
+                <span class="stat-number" id="totalMessages">0</span>
+                <span class="stat-label">Mensajes</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="totalAuthors">0</span>
+                <span class="stat-label">Personas</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="lastUpdated">Ahora</span>
+                <span class="stat-label">Última actualización</span>
+            </div>
+        </div>
+
+        <!-- Form Section -->
+        <div class="form-container">
+            <div class="form-header">
+                <h2>✍️ Escribe tu Mensaje</h2>
+                <p>Comparte tus mejores deseos</p>
+            </div>
+            
+            <form id="messageForm">
+                <div class="form-group">
+                    <label for="authorName">Tu Nombre</label>
+                    <input type="text" id="authorName" placeholder="¿Quién eres?" required maxlength="50">
+                </div>
+                
+                <div class="form-group">
+                    <label for="messageText">Tu Mensaje</label>
+                    <textarea id="messageText" placeholder="Escribe algo especial..." required maxlength="500"></textarea>
+                    <div class="char-count"><span id="charCount">0</span>/500</div>
+                </div>
+                
+                <button type="submit" class="btn-submit">
+                    Agregar Mensaje 💌
+                </button>
+            </form>
+        </div>
+
+        <!-- Messages Section -->
+        <section class="messages-section">
+            <h2 class="section-title">💝 Muro de Mensajes</h2>
+            <div class="messages-grid" id="messagesGrid">
+                <div class="empty-state">
+                    <div class="empty-state-icon">💌</div>
+                    <h3>Aún no hay mensajes</h3>
+                    <p>Sé el primero en dejar tu huella de cariño</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Data Storage (In-memory for this session)
+        let messages = JSON.parse(localStorage.getItem('greetingMessages')) || [];
+        
+        // DOM Elements
+        const form = document.getElementById('messageForm');
+        const messagesGrid = document.getElementById('messagesGrid');
+        const charCount = document.getElementById('charCount');
+        const messageText = document.getElementById('messageText');
+        const totalMessagesEl = document.getElementById('totalMessages');
+        const totalAuthorsEl = document.getElementById('totalAuthors');
+        const successModal = document.getElementById('successModal');
+        const overlay = document.getElementById('overlay');
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderMessages();
+            updateStats();
+            createConfetti();
+        });
+
+        // Character Counter
+        messageText.addEventListener('input', (e) => {
+            charCount.textContent = e.target.value.length;
+        });
+
+        // Form Submission
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('authorName').value.trim();
+            const text = document.getElementById('messageText').value.trim();
+            
+            if (name && text) {
+                const newMessage = {
+                    id: Date.now(),
+                    name: name,
+                    text: text,
+                    timestamp: new Date().toLocaleString('es-ES', {
+                        day: 'numeric',
+                        month: 'long',
+                        year: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    }),
+                    avatar: name.charAt(0).toUpperCase()
+                };
+                
+                messages.unshift(newMessage);
+                saveMessages();
+                renderMessages();
+                updateStats();
+                form.reset();
+                charCount.textContent = '0';
+                
+                showSuccess();
+                createConfetti();
+            }
+        });
+
+        // Render Messages
+        function renderMessages() {
+            if (messages.length === 0) {
+                messagesGrid.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">💌</div>
+                        <h3>Aún no hay mensajes</h3>
+                        <p>Sé el primero en dejar tu huella de cariño</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            messagesGrid.innerHTML = messages.map((msg, index) => `
+                <div class="message-card" style="animation-delay: ${index * 0.1}s">
+                    <button class="delete-btn" onclick="deleteMessage(${msg.id})" title="Eliminar mensaje">×</button>
+                    <div class="message-header">
+                        <div class="avatar">${msg.avatar}</div>
+                        <div class="author-info">
+                            <h3>${escapeHtml(msg.name)}</h3>
+                            <span class="timestamp">${msg.timestamp}</span>
+                        </div>
+                    </div>
+                    <div class="message-content">${escapeHtml(msg.text)}</div>
+                </div>
+            `).join('');
+        }
+
+        // Delete Message
+        window.deleteMessage = function(id) {
+            if (confirm('¿Estás seguro de que quieres eliminar este mensaje?')) {
+                messages = messages.filter(m => m.id !== id);
+                saveMessages();
+                renderMessages();
+                updateStats();
+            }
+        };
+
+        // Update Statistics
+        function updateStats() {
+            totalMessagesEl.textContent = messages.length;
+            const uniqueAuthors = new Set(messages.map(m => m.name.toLowerCase())).size;
+            totalAuthorsEl.textContent = uniqueAuthors;
+        }
+
+        // Save to LocalStorage
+        function saveMessages() {
+            localStorage.setItem('greetingMessages', JSON.stringify(messages));
+        }
+
+        // Show Success Modal
+        function showSuccess() {
+            successModal.style.display = 'block';
+            overlay.style.display = 'block';
+            
+            setTimeout(() => {
+                successModal.style.display = 'none';
+                overlay.style.display = 'none';
+            }, 2000);
+        }
+
+        // Create Confetti
+        function createConfetti() {
+            const colors = ['#667eea', '#764ba2', '#f093fb', '#ffd700', '#4facfe', '#ff6b6b'];
+            const container = document.getElementById('confetti-container');
+            
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                confetti.style.animationDelay = Math.random() * 2 + 's';
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                container.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 5000);
+            }
+        }
+
+        // Escape HTML to prevent XSS
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Close modal on overlay click
+        overlay.addEventListener('click', () => {
+            successModal.style.display = 'none';
+            overlay.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
